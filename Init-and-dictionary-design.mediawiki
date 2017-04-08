@@ -1,0 +1,18 @@
+==Init and dictionary design==
+
+'''Status:''' ''Drafting''
+
+===Requirements===
+# Provide an option in the Settings extension container application to provide an init and dictionary method (PP1)
+# Make the init method failable using "init?" (PP2)
+# If the type is required or explicit, use "guard" and a local variable for temporary assignment and return nil if the key is missing or the value type is mismatched, and assign struct properties all at once after all local variables have been extracted (PP2.1)
+# If the type is not required or explicit, and default values are specified, assign the struct property directly with "??" and directly assign the struct property (PP2.2)
+===Use cases===
+
+Francesca wants the JSON to Swift converter to provide a default init method to initialize the struct from a dictionary, and a corresponding dictionary var to return a dictionary of the contents of the struct.
+
+Pain points:
+# There is no option to provide an init or dictionary method
+# If an init method is provided:
+## Assigning the corresponding struct directly may fail if the key is missing or value type is mismatched, and the struct may be left in a "bad" state if default values or optionals are not specified
+## Assigning the corresponding struct could result in a compiler error if default values are already specified
