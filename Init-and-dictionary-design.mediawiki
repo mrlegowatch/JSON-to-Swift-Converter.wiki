@@ -4,7 +4,7 @@
 
 There is a potential interaction between the existing code generation, and initialization from a dictionary and conversion back to a dictionary, because the implementations depend greatly on the options specified. A manual implementation of an init method or dictionary method can be inconsistent with the generated code. An automatically generated init method and a dictionary var could potentially reconcile these dependencies.
 
-If such an implementation is developed, it should consider following the guidance on the Swift blog, here: https://developer.apple.com/swift/blog/?id=37.
+If such an implementation is developed, it should consider the guidance on the Apple Developer Swift blog, here: https://developer.apple.com/swift/blog/?id=37.
 
 === Requirements ===
 # Provide an option in the Settings extension container application to "Add init and dictionary" (PP1)
