@@ -4,18 +4,21 @@
 
 ===Requirements===
 # Provide an option in the Settings extension container application to "Add init and dictionary" (PP1)
-# Enable this option only if Add Key declarations is set (PP2.4)
-# Make the init method failable using "init?" (PP2)
-# If the type is required or explicit, use "guard" and a local variable for temporary assignment and return nil if the key is missing or the value type is mismatched (PP2.1)
-# If the type is required or explicit,, assign struct properties all at once after all values have been extracted (PP2.2)
-# If the type is not required or explicit, and default values are specified, assign the struct property directly with "??" (PP2.3)
-# '''TODO: dictionary'''
+## Enable this option only if Add Key declarations is set (PP2.4)
+# Make the init method "failable" (PP2)
+## Fail if the key is missing or the value type is mismatched (PP2.1)
+## If the type is required or explicit, ensure that the struct is not initialized until after all values are found (PP2.2)
+## If the type is not required or explicit, the declarations are "let", and default values are specified, ensure that the struct is initialized in the init method instead of assigning default values in the properties (PP2.3)
+
+====Non-requirements====
+# The dictionary var must provide all values in the struct even if default values are not provided (PP3.1)
 
 ===Use cases===
 
+====A default init method and dictionary var====
 Francesca wants the JSON to Swift converter to provide a default init method to initialize the struct from a dictionary, and a corresponding dictionary var to return a dictionary of the contents of the struct.
 
-Pain points:
+====Defaults pain points====
 # There is no option to provide an init or dictionary method in the Settings application
 # If an init method is provided:
 ## Assigning the corresponding struct directly may fail if the key is missing or value type is mismatched
@@ -23,4 +26,4 @@ Pain points:
 ## Assigning the corresponding struct could result in a compiler error if default values are already specified
 ## Keys may be missing if "Add key declarations" is not specified
 # If a dictionary method is provided:
-## '''TODO: dictionary'''
+## If default values are not specified, optional values will not be set in the dictionary
