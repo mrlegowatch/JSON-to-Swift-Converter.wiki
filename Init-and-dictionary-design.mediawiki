@@ -1,8 +1,6 @@
-==Init and dictionary design==
-
 '''Status:''' ''Drafting''
 
-=== Summary ===
+== Summary ==
 
 There is a potential interaction between the existing code generation and initialization from a dictionary, and conversion back to a dictionary, because they depend greatly on the options specified. Manual implementation of an init method or dictionary method can be inconsistent with the generated code. An automatic implementation of an init method and a dictionary var could potentially reconcile these dependencies. If such an implementation is developed, it should consider following the guidance on the Swift blog, here: https://developer.apple.com/swift/blog/?id=37.
 
@@ -31,3 +29,7 @@ Francesca wants the JSON to Swift converter to provide a default init method to 
 ## Keys may be missing if "Add key declarations" is not specified
 # If a dictionary method is provided:
 ## If default values are not specified, optional values will not be set in the dictionary
+
+== Functional specification ==
+
+''TODO''
