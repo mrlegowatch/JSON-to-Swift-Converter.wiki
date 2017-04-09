@@ -14,6 +14,9 @@ Potential solutions should consider the guidance on the Apple Developer Swift bl
 ## If the type is required or explicit, ensure that the struct is not initialized until after all values are found (PP2.2)
 ## If the type is not required or explicit, the declarations are "let", and default values are specified, ensure that the struct is initialized in the init method instead of assigning default values in the properties (PP2.3)
 
+==== Non-functional requirements ====
+# Consistency with recommended JSON code in Swift (https://developer.apple.com/swift/blog/?id=37)
+
 ==== Non-requirements ====
 # The dictionary var must provide all values in the struct even if default values are not provided (PP3.1)
 
